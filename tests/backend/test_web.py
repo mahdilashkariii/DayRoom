@@ -8,6 +8,7 @@ from unittest.mock import Mock, patch
 from http.server import ThreadingHTTPServer
 
 from backend import web
+from backend import main as terminal_main
 
 
 class FakeProviderError(Exception):
@@ -247,6 +248,72 @@ class StartupConfigurationTests(unittest.TestCase):
             timeout=45,
             max_retries=0,
         )
+
+    def test_web_startup_initializes_local_server_with_mocked_provider(self):
+        class FakeServer:
+            def __init__(self):
+                self.address = None
+                self.handler = None
+                self.started = False
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def serve_forever(self):
+                self.started = True
+                raise KeyboardInterrupt
+
+        fake_server = FakeServer()
+        environment = {
+            "GAPGPT_API_KEY": "test-key",
+            "GAPGPT_BASE_URL": "http://mock.invalid",
+            "GAPGPT_MODEL": "mock-model",
+        }
+        with patch.object(web, "load_dotenv"), patch.dict("os.environ", environment, clear=True), \
+             patch.object(web, "create_client", return_value=Mock()) as create_client, \
+             patch.object(web, "ThreadingHTTPServer", side_effect=lambda address, handler: self._capture_server(fake_server, address, handler)), \
+             patch.object(web.webbrowser, "open") as browser_open, \
+             patch.object(web, "client", None), patch.object(web, "model", None), patch.object(web, "host", None):
+            web.serve()
+        create_client.assert_called_once()
+        self.assertEqual(fake_server.address, ("127.0.0.1", 8765))
+        self.assertIs(fake_server.handler, web.Page)
+        self.assertTrue(fake_server.started)
+        browser_open.assert_called_once_with("http://127.0.0.1:8765")
+
+    @staticmethod
+    def _capture_server(server, address, handler):
+        server.address = address
+        server.handler = handler
+        return server
+
+    def test_terminal_startup_with_mocked_configuration_makes_no_provider_request(self):
+        environment = {
+            "GAPGPT_API_KEY": "test-key",
+            "GAPGPT_BASE_URL": "http://mock.invalid",
+            "GAPGPT_MODEL": "mock-model",
+        }
+        provider = Mock()
+        with patch.object(terminal_main, "load_dotenv"), patch.dict("os.environ", environment, clear=True), \
+             patch.object(terminal_main, "OpenAI", return_value=provider) as openai_factory, \
+             patch("builtins.input", side_effect=["خروج"]):
+            terminal_main.main()
+        openai_factory.assert_called_once_with(
+            api_key="test-key",
+            base_url="http://mock.invalid",
+            max_retries=0,
+            timeout=45.0,
+        )
+        provider.chat.completions.create.assert_not_called()
+
+    def test_terminal_startup_handles_missing_configuration(self):
+        with patch.object(terminal_main, "load_dotenv"), patch.dict("os.environ", {}, clear=True), \
+             patch.object(terminal_main, "OpenAI") as openai_factory:
+            terminal_main.main()
+        openai_factory.assert_not_called()
 
     def test_frontend_paths_resolve_from_repository(self):
         self.assertTrue((web.FRONTEND_DIR / "home.html").is_file())
