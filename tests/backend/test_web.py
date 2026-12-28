@@ -166,7 +166,7 @@ class BackendHTTPTests(unittest.TestCase):
     def test_non_array_json_rejected(self):
         self.assert_bad_payload({"messages": ["hello"]})
 
-    def test_missing_content_length_rejected(self):
+    def test_zero_content_length_rejected(self):
         response = self.request(headers={"Content-Length": "0"}, raw_body=b"")
         self.assertEqual(response[0], 400)
         self.provider.chat.completions.create.assert_not_called()
