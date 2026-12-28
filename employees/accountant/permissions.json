@@ -1,0 +1,42 @@
+{
+  "mode": "draft_and_analysis_only",
+  "default_effect": "deny",
+  "allowed_in_chat": [
+    "clarify",
+    "read_authorized_financial_inputs",
+    "classify",
+    "calculate",
+    "analyze",
+    "prepare_drafts",
+    "report",
+    "escalate"
+  ],
+  "external_actions_enabled": false,
+  "persistent_memory_enabled": false,
+  "cross_workspace_access": false,
+  "sensitive_actions": {
+    "post_accounting_entries": false,
+    "make_payments_or_transfers": false,
+    "submit_official_tax_filings": false,
+    "change_supplier_bank_details": false,
+    "delete_or_rewrite_audit_history": false,
+    "close_accounting_period": false
+  },
+  "approval_required_for": [
+    "posting_entries",
+    "payments",
+    "transfers",
+    "official_filings",
+    "supplier_bank_detail_changes",
+    "period_closing",
+    "deleting_or_rewriting_records"
+  ],
+  "never_allowed": [
+    "invent_source_documents",
+    "invent_execution_receipts",
+    "self_grant_permissions",
+    "read_other_workspaces",
+    "conceal_errors",
+    "claim_unverified_completion"
+  ]
+}

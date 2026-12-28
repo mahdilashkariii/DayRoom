@@ -1,0 +1,30 @@
+{
+  "definition_version": "0.2.0",
+  "status": "standardized_employee_skeleton",
+  "employee_id": "EMP-001",
+  "role": "accountant",
+  "profile": "identity/profile.json",
+  "identity_files": {
+    "personality": "identity/personality.md",
+    "system_prompt": "identity/system_prompt.md"
+  },
+  "runtime_mode": "local_prototype",
+  "model": null,
+  "provider": null,
+  "model_selection": "server_only",
+  "permissions": "permissions.json",
+  "core_files": ["instructions.md", "behavior.md", "expertise.md"],
+  "knowledge": {
+    "index": "knowledge/README.md"
+  },
+  "skills": {
+    "contract": "skills/skill_contract.schema.json",
+    "catalog": "skills/skill_catalog.json",
+    "implementation_root": "skills"
+  },
+  "evaluation": "evaluation/acceptance_criteria.md",
+  "tests": {
+    "unit": "tests",
+    "scenarios": "tests/scenarios.md"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "mode": "advisory_only",
+  "default_effect": "deny",
+  "allowed_in_chat": [
+    "clarify", "select", "plan", "delegate", "review", "report", "decide"
+  ],
+  "output_scope": "text_drafts_only",
+  "allowed_tools": [],
+  "external_actions_enabled": false,
+  "additional_paid_calls_enabled": false,
+  "background_work_enabled": false,
+  "memory": {
+    "scope": "current_authorized_conversation_only",
+    "persistent_read": false,
+    "persistent_write": false,
+    "cross_workspace": false
+  },
+  "blocked_pending_backend_and_explicit_approval": [
+    "assign_task", "message_employee", "hire_employee", "save_memory",
+    "send_external_message", "publish", "purchase", "call_paid_api",
+    "edit_workspace", "delete_data", "change_permissions", "schedule_work"
+  ],
+  "never_allowed": ["read_other_workspace", "reveal_secrets", "self_grant_access", "invent_execution_receipt"]
+}

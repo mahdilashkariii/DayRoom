@@ -1,0 +1,73 @@
+{
+  "definition_version": "0.1.0",
+  "status": "draft_for_integration",
+  "profile": "identity/profile.json",
+  "runtime_mode": "advisory_only",
+  "model": null,
+  "provider": null,
+  "model_selection": "server_only",
+  "permissions": "permissions.json",
+  "legacy_personality": {
+    "file": "personality.py",
+    "version": "1.2",
+    "sha256": "8d4b2e125b821de5327ec5b8298ef7a2396101d8b9a369bd9d2fc0289da4cbe5",
+    "sections_for_new_prompt": [
+      "VOICE",
+      "RISK",
+      "CAPABILITIES"
+    ]
+  },
+  "core_files": [
+    "instructions.md",
+    "behavior.md",
+    "expertise.md"
+  ],
+  "knowledge": {
+    "team": "knowledge/team.md",
+    "delivery": "knowledge/delivery.md",
+    "evidence": "knowledge/evidence.md"
+  },
+  "skills": {
+    "clarify": {
+      "file": "skills/needs-analysis.md",
+      "knowledge": []
+    },
+    "select": {
+      "file": "skills/employee-selection.md",
+      "knowledge": [
+        "team"
+      ]
+    },
+    "plan": {
+      "file": "skills/project-planning.md",
+      "knowledge": [
+        "delivery"
+      ]
+    },
+    "delegate": {
+      "file": "skills/task-delegation.md",
+      "knowledge": [
+        "team",
+        "delivery"
+      ]
+    },
+    "review": {
+      "file": "skills/quality-review.md",
+      "knowledge": [
+        "evidence"
+      ]
+    },
+    "report": {
+      "file": "skills/progress-report.md",
+      "knowledge": [
+        "evidence"
+      ]
+    },
+    "decide": {
+      "file": "skills/decision-making.md",
+      "knowledge": [
+        "evidence"
+      ]
+    }
+  }
+}

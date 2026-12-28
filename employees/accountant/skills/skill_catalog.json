@@ -1,0 +1,2466 @@
+[
+  {
+    "skill_id": "ACC-001",
+    "name": "Journal Entry",
+    "name_fa": "ثبت سند حسابداری",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Journal Entry — ثبت سند حسابداری",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "ACC-002",
+    "name": "Purchase Invoice Processing",
+    "name_fa": "کنترل و ثبت فاکتور خرید",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Purchase Invoice Processing — کنترل و ثبت فاکتور خرید",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "ACC-003",
+    "name": "Sales Invoice Processing",
+    "name_fa": "کنترل و ثبت فاکتور فروش",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Sales Invoice Processing — کنترل و ثبت فاکتور فروش",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "ACC-004",
+    "name": "Accounts Receivable",
+    "name_fa": "مدیریت مطالبات",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Accounts Receivable — مدیریت مطالبات",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "ACC-005",
+    "name": "Accounts Payable",
+    "name_fa": "مدیریت بدهی تأمین‌کنندگان",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Accounts Payable — مدیریت بدهی تأمین‌کنندگان",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "ACC-006",
+    "name": "Bank Reconciliation",
+    "name_fa": "تطبیق حساب بانکی",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Bank Reconciliation — تطبیق حساب بانکی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "ACC-007",
+    "name": "General Ledger",
+    "name_fa": "دفتر کل و معین",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "General Ledger — دفتر کل و معین",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "ACC-008",
+    "name": "Trial Balance",
+    "name_fa": "تراز آزمایشی",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Trial Balance — تراز آزمایشی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "ACC-009",
+    "name": "Period Closing",
+    "name_fa": "بستن حساب‌های دوره‌ای",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Period Closing — بستن حساب‌های دوره‌ای",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "ACC-010",
+    "name": "Journal Correction",
+    "name_fa": "اصلاح اسناد",
+    "family": "Accounting Operations",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Journal Correction — اصلاح اسناد",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "RPT-001",
+    "name": "Income Statement",
+    "name_fa": "صورت سود و زیان",
+    "family": "Financial Reporting",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Income Statement — صورت سود و زیان",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "RPT-002",
+    "name": "Balance Sheet",
+    "name_fa": "ترازنامه",
+    "family": "Financial Reporting",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Balance Sheet — ترازنامه",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "RPT-003",
+    "name": "Cash Flow Statement",
+    "name_fa": "صورت جریان وجوه نقد",
+    "family": "Financial Reporting",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Cash Flow Statement — صورت جریان وجوه نقد",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "RPT-004",
+    "name": "Expense & Revenue Report",
+    "name_fa": "گزارش درآمد و هزینه",
+    "family": "Financial Reporting",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Expense & Revenue Report — گزارش درآمد و هزینه",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "RPT-005",
+    "name": "Debt & Receivables Report",
+    "name_fa": "گزارش بدهی و مطالبات",
+    "family": "Financial Reporting",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Debt & Receivables Report — گزارش بدهی و مطالبات",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "RPT-006",
+    "name": "Monthly Performance",
+    "name_fa": "تحلیل عملکرد ماهانه",
+    "family": "Financial Reporting",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Monthly Performance — تحلیل عملکرد ماهانه",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "RPT-007",
+    "name": "Executive Financial Report",
+    "name_fa": "گزارش مالی مدیریتی",
+    "family": "Financial Reporting",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Executive Financial Report — گزارش مالی مدیریتی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-001",
+    "name": "Profit & Loss Analysis",
+    "name_fa": "تحلیل سود و زیان",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Profit & Loss Analysis — تحلیل سود و زیان",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-002",
+    "name": "Cash Flow Forecast",
+    "name_fa": "پیش‌بینی جریان نقدی",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Cash Flow Forecast — پیش‌بینی جریان نقدی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-003",
+    "name": "Budget Planning",
+    "name_fa": "بودجه‌بندی",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Budget Planning — بودجه‌بندی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-004",
+    "name": "Break-even Analysis",
+    "name_fa": "نقطه سربه‌سر",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Break-even Analysis — نقطه سربه‌سر",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-005",
+    "name": "Cost Accounting",
+    "name_fa": "بهای تمام‌شده",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Cost Accounting — بهای تمام‌شده",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-006",
+    "name": "Profit Margin Analysis",
+    "name_fa": "حاشیه سود",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Profit Margin Analysis — حاشیه سود",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-007",
+    "name": "Working Capital",
+    "name_fa": "سرمایه در گردش",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Working Capital — سرمایه در گردش",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-008",
+    "name": "Investment Evaluation",
+    "name_fa": "ارزیابی سرمایه‌گذاری",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Investment Evaluation — ارزیابی سرمایه‌گذاری",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-009",
+    "name": "Scenario Analysis",
+    "name_fa": "تحلیل سناریوها",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Scenario Analysis — تحلیل سناریوها",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "FIN-010",
+    "name": "Cost Optimization",
+    "name_fa": "بهینه‌سازی هزینه",
+    "family": "Financial Management",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Cost Optimization — بهینه‌سازی هزینه",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "TAX-001",
+    "name": "Tax Research",
+    "name_fa": "تحقیق قوانین مالیاتی",
+    "family": "Tax & Compliance",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Tax Research — تحقیق قوانین مالیاتی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "TAX-002",
+    "name": "Tax Calendar",
+    "name_fa": "تقویم مالیاتی",
+    "family": "Tax & Compliance",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Tax Calendar — تقویم مالیاتی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "TAX-003",
+    "name": "Tax Return Preparation",
+    "name_fa": "آماده‌سازی اظهارنامه",
+    "family": "Tax & Compliance",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Tax Return Preparation — آماده‌سازی اظهارنامه",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "TAX-004",
+    "name": "VAT Management",
+    "name_fa": "مالیات بر ارزش افزوده",
+    "family": "Tax & Compliance",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "VAT Management — مالیات بر ارزش افزوده",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "TAX-005",
+    "name": "Tax Document Review",
+    "name_fa": "بررسی مدارک مالیاتی",
+    "family": "Tax & Compliance",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Tax Document Review — بررسی مدارک مالیاتی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "TAX-006",
+    "name": "International Tax Comparison",
+    "name_fa": "مقایسه قوانین کشورها",
+    "family": "Tax & Compliance",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "International Tax Comparison — مقایسه قوانین کشورها",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "AUD-001",
+    "name": "Financial Reconciliation",
+    "name_fa": "مغایرت‌گیری مالی",
+    "family": "Audit & Internal Control",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Financial Reconciliation — مغایرت‌گیری مالی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "AUD-002",
+    "name": "Suspicious Transaction Review",
+    "name_fa": "بررسی تراکنش مشکوک",
+    "family": "Audit & Internal Control",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Suspicious Transaction Review — بررسی تراکنش مشکوک",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "AUD-003",
+    "name": "Calculation Audit",
+    "name_fa": "کنترل صحت محاسبات",
+    "family": "Audit & Internal Control",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Calculation Audit — کنترل صحت محاسبات",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "AUD-004",
+    "name": "Payment Control",
+    "name_fa": "کنترل فرایند پرداخت",
+    "family": "Audit & Internal Control",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Payment Control — کنترل فرایند پرداخت",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "AUD-005",
+    "name": "Financial Risk Assessment",
+    "name_fa": "ارزیابی ریسک مالی",
+    "family": "Audit & Internal Control",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Financial Risk Assessment — ارزیابی ریسک مالی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "AUD-006",
+    "name": "Internal Control Review",
+    "name_fa": "بررسی کنترل داخلی",
+    "family": "Audit & Internal Control",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Internal Control Review — بررسی کنترل داخلی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "PAY-001",
+    "name": "Payroll Calculation",
+    "name_fa": "محاسبه حقوق",
+    "family": "Payroll",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Payroll Calculation — محاسبه حقوق",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "PAY-002",
+    "name": "Overtime & Benefits",
+    "name_fa": "اضافه‌کاری و مزایا",
+    "family": "Payroll",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Overtime & Benefits — اضافه‌کاری و مزایا",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "PAY-003",
+    "name": "Payroll Deductions",
+    "name_fa": "کسورات",
+    "family": "Payroll",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Payroll Deductions — کسورات",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "PAY-004",
+    "name": "Employee Cost Analysis",
+    "name_fa": "هزینه نیروی انسانی",
+    "family": "Payroll",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Employee Cost Analysis — هزینه نیروی انسانی",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  },
+  {
+    "skill_id": "PAY-005",
+    "name": "Payroll Reporting",
+    "name_fa": "گزارش حقوق و دستمزد",
+    "family": "Payroll",
+    "status": "DEFINED_NOT_IMPLEMENTED",
+    "risk_level": "to_be_assessed_per_workflow",
+    "description": "Payroll Reporting — گزارش حقوق و دستمزد",
+    "trigger": "A relevant user request or an upstream workflow event.",
+    "required_inputs": [
+      "company_id",
+      "period_or_document_context"
+    ],
+    "optional_inputs": [
+      "currency",
+      "supporting_documents",
+      "accounting_policy"
+    ],
+    "tools": [],
+    "workflow": [
+      "understand",
+      "collect",
+      "validate",
+      "process",
+      "verify",
+      "report"
+    ],
+    "validation": [
+      "source completeness",
+      "data consistency",
+      "calculation correctness",
+      "authorization"
+    ],
+    "permissions": [
+      "read",
+      "analyze",
+      "prepare_draft"
+    ],
+    "output": [
+      "result",
+      "evidence",
+      "exceptions",
+      "execution_status"
+    ],
+    "escalation": [
+      "missing_data",
+      "material_discrepancy",
+      "high_risk",
+      "authorization_required"
+    ],
+    "memory_update": [
+      "work_reference",
+      "result_reference",
+      "open_exceptions"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Day Room Employee Skill Contract",
+  "type": "object",
+  "required": ["skill_id", "name", "trigger", "required_inputs", "workflow", "validation", "permissions", "output", "escalation"],
+  "properties": {
+    "skill_id": {"type": "string", "pattern": "^[A-Z]{3}-[0-9]{3}$"},
+    "name": {"type": "string", "minLength": 2},
+    "description": {"type": "string"},
+    "trigger": {"type": "string"},
+    "required_inputs": {"type": "array", "items": {"type": "string"}},
+    "optional_inputs": {"type": "array", "items": {"type": "string"}},
+    "tools": {"type": "array", "items": {"type": "string"}},
+    "workflow": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "validation": {"type": "array", "items": {"type": "string"}},
+    "risk_level": {"enum": ["low", "medium", "high", "critical", "to_be_assessed_per_workflow"]},
+    "permissions": {"type": "array", "items": {"type": "string"}},
+    "output": {"type": "array", "items": {"type": "string"}},
+    "escalation": {"type": "array", "items": {"type": "string"}},
+    "memory_update": {"type": "array", "items": {"type": "string"}},
+    "status": {"enum": ["DEFINED_NOT_IMPLEMENTED", "PROTOTYPE", "IMPLEMENTED", "TESTED"]}
+  },
+  "additionalProperties": true
+}
