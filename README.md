@@ -55,6 +55,49 @@ python -m backend.main
 
 با نوشتن «دفتر» در ترمینال، فایل نمایشی دفتر مجازی باز می‌شود.
 
+## CI خودکار (DayRoom CI)
+
+Workflow اختصاصی پروژه در `.github/workflows/dayroom-ci.yml` با نام **DayRoom CI** تعریف شده است.
+
+### زمان اجرا
+- Push روی `main`، شاخه‌های `fix/**` و `feature/**`
+- Pull request با مقصد `main`
+- اجرای دستی از تب **Actions** در GitHub و انتخاب **DayRoom CI** از بخش **Run workflow**
+
+اگر Push و Pull Request هم‌زمان برای یک شاخه اجرا شوند، گروه‌بندی concurrency تلاش می‌کند اجرای قدیمی‌تر همان شاخه را لغو کند.
+
+### کنترل‌های اجباری CI
+همهٔ مراحل زیر الزامی‌اند و شکست هر مرحله باعث ناموفق شدن workflow می‌شود:
+1. نصب وابستگی‌های پین‌شده از `backend/requirements.txt`
+2. بررسی سازگاری وابستگی‌ها با `python -m pip check`
+3. بررسی import کتابخانه‌های runtime و ماژول‌های پروژه
+4. کامپایل Python در `backend/`، `employees/` و `tests/`
+5. اعتبارسنجی بستهٔ کارمند مدیریت
+6. اجرای تست‌های حسابدار
+7. اجرای تست‌های regression مربوط به backend
+
+CI از Ubuntu و Python 3.12 استفاده می‌کند. وابستگی‌های pip از فایل واقعی `backend/requirements.txt` نصب و cache می‌شوند. Conda، Docker، کلید API، secret تولیدی و دادهٔ واقعی مشتری لازم نیست.
+
+### بررسی خطاهای GitHub Actions
+در مخزن GitHub وارد تب **Actions** شوید، اجرای **DayRoom CI** را انتخاب کنید و job مربوط را باز کنید. مرحلهٔ قرمز، log همان مرحله و traceback احتمالی را نشان می‌دهد. پس از اصلاح، با Push جدید یا **Re-run jobs** نتیجه را دوباره بررسی کنید.
+
+### اجرای دستی همان کنترل‌ها
+
+از ریشهٔ مخزن و در محیط مجازی فعال:
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install -r backend/requirements.txt
+python -m pip check
+python -c "import openai; import dotenv; import backend.main; import backend.web; import employees.management.personality"
+python -m compileall -q backend employees tests
+python employees/management/tests/check_package.py
+python -m unittest discover -s employees/accountant/tests -p "test_*.py" -v
+python -m unittest discover -s tests/backend -p "test_*.py" -v
+```
+
+تست‌های backend با provider شبیه‌سازی‌شده اجرا می‌شوند؛ هیچ درخواست AI واقعی انجام نمی‌شود. این CI نصب و import وابستگی‌های واقعی را بررسی می‌کند، اما integration با provider واقعی، startup عملیاتی همراه با credentials، استقرار و رفتار production را تأیید نمی‌کند.
+
 ## آزمون‌ها
 
 تمام فرمان‌ها را از ریشهٔ مخزن اجرا کنید:
