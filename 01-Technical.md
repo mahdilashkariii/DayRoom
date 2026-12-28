@@ -84,6 +84,46 @@ git diff --check
 
 وجود فایل آزمون یا ثبت فرمان در مستندات، اجرای موفق را ثابت نمی‌کند. اجرای واقعی startup با `python -m backend.web` و `python -m backend.main`، تست end-to-end با provider و رفتار عملیاتی همچنان باید در محیط محلی مناسب تأیید شوند.
 
+## CI خودکار
+
+Workflow اختصاصی `.github/workflows/dayroom-ci.yml` با نام **DayRoom CI** کنترل‌های پایهٔ کیفیت را روی Ubuntu و Python 3.12 اجرا می‌کند. نسخهٔ 3.12 برای استفاده از نسخهٔ پشتیبانی‌شدهٔ Python 3 و سازگاری با وابستگی‌های پین‌شدهٔ فعلی انتخاب شده است؛ سازگاری واقعی بسته‌ها با نصب و اجرای موفق در Actions سنجیده می‌شود.
+
+### Triggerها
+- Push به `main`، `fix/**` و `feature/**`
+- Pull request به مقصد `main`
+- اجرای دستی با `workflow_dispatch`
+
+برای اجراهای هم‌زمان یک شاخه، concurrency قدیمی‌تر را لغو می‌کند. مجوز workflow فقط `contents: read` است و هیچ مرحلهٔ deploy، merge خودکار یا تغییر production ندارد.
+
+### ترتیب کنترل‌های الزامی
+1. Checkout و setup Python 3.12 با pip cache متصل به `backend/requirements.txt`.
+2. نصب دقیق وابستگی‌های موجود در `backend/requirements.txt`؛ بدون تغییر نسخه‌ها.
+3. `python -m pip check`.
+4. import واقعی `openai`, `dotenv`, `backend.main`, `backend.web` و `employees.management.personality`.
+5. `python -m compileall -q backend employees tests`.
+6. اجرای `employees/management/tests/check_package.py`.
+7. اجرای unittestهای حسابدار.
+8. اجرای unittestهای backend با provider mock.
+
+تمام مراحل الزامی‌اند؛ شکست هر مرحله workflow را ناموفق می‌کند. آزمون‌های mock نباید API خارجی یا هزینهٔ مدل ایجاد کنند. نصب وابستگی واقعی فقط سازگاری نصب و import را می‌سنجد و به معنی تأیید integration واقعی provider نیست.
+
+### بررسی شکست‌ها و اجرای دستی
+
+در GitHub به تب **Actions** بروید، اجرای **DayRoom CI** را باز کنید و در job مربوط، مرحلهٔ ناموفق و log آن را بررسی کنید. پس از اصلاح، Push جدید یا Re-run را اجرا کنید. اجرای دستی workflow نیز از همین تب و گزینهٔ **Run workflow** در دسترس است.
+
+فرمان‌های کامل نصب و تست محلی در `README.md` آمده‌اند. فرمان‌های اصلی تست عبارت‌اند از:
+
+```bash
+python -m pip install -r backend/requirements.txt
+python -m pip check
+python -m compileall -q backend employees tests
+python employees/management/tests/check_package.py
+python -m unittest discover -s employees/accountant/tests -p "test_*.py" -v
+python -m unittest discover -s tests/backend -p "test_*.py" -v
+```
+
+CI، تست‌های واحد و regression را با mock اجرا می‌کند؛ رفتار production، اتصال واقعی به provider، credentials واقعی، اجرای startup عملیاتی و استقرار خارج از دامنهٔ این workflow هستند.
+
 ## امنیت و داده
 
 - کلیدها فقط در `backend/.env` سمت سرور بمانند.
