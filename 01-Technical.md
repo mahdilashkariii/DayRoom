@@ -34,11 +34,14 @@ python -m backend.main
 ## رفتار فعلی backend وب
 
 - میزبان محلی `127.0.0.1:8765` است.
-- GET فقط مسیرهای `/`, `/office` و `/hello` را می‌پذیرد.
-- POST فقط endpoint `/chat` را با بررسی Host، Origin و Content-Type می‌پذیرد.
-- اندازهٔ بدنهٔ درخواست محدود است.
-- payload چت آرایه‌ای از رشته‌هاست که با پیام کاربر شروع می‌شود و به‌صورت user/assistant متناوب ادامه پیدا می‌کند؛ بنابراین تعداد پیام‌ها باید **فرد** باشد. backend حداکثر ۲۱ پیام آخر را اضافه می‌کند.
+- GET فقط مسیرهای `/`, `/office` و `/hello` را می‌پذیرد؛ مسیرهای دیگر پاسخ 404 می‌گیرند.
+- POST فقط endpoint `/chat` را می‌پذیرد. Host و Origin مجاز بررسی می‌شوند و Content-Type باید دقیقاً `application/json` باشد.
+- سقف بدنهٔ درخواست ۱۲۰٬۰۰۰ بایت است؛ درخواست بزرگ‌تر پاسخ 413 می‌گیرد.
+- payload چت آرایه‌ای از رشته‌های غیرخالی است که با پیام کاربر شروع می‌شود و به‌صورت user/assistant متناوب ادامه پیدا می‌کند؛ بنابراین تعداد پیام‌ها باید **فرد** باشد. backend حداکثر ۲۱ پیام آخر را با ترتیب نقش صحیح به provider می‌فرستد.
 - تاریخچهٔ وب از frontend ارسال می‌شود؛ حافظهٔ پایدار یا ذخیره‌سازی چندجلسه‌ای در backend وجود ندارد.
+- خطاهای ورودی از خطاهای provider جدا هستند: JSON یا ساختار نامعتبر 400، حجم بیش‌ازحد 413، Content-Type نامعتبر 415، Host/Origin ردشده 403 و مسیر ناشناخته 404 است.
+- خطای provider یا پاسخ غیرقابل‌استفاده 502 و timeout provider، در صورت تشخیص، 504 است. پیام‌های خطا فارسی و عمومی‌اند و جزئیات provider، بدنهٔ پاسخ، prompt، کلیدها یا stack trace به کاربر داده نمی‌شود.
+- خطاهای اعتبارسنجی پیش از فراخوانی provider برگردانده می‌شوند؛ بنابراین درخواست نامعتبر نباید تماس AI ایجاد کند.
 
 این کنترل‌ها برای نمونهٔ محلی‌اند و جایگزین احراز هویت، مجوزدهی چندمستاجری یا hardening مناسب production نیستند.
 
@@ -65,12 +68,21 @@ python -m backend.main
 
 ## آزمون‌ها
 
+از ریشهٔ مخزن اجرا کنید:
+
 ```bash
+python -m unittest discover -s tests/backend -p "test_*.py"
 python -m unittest discover -s employees/accountant/tests -p "test_*.py"
 python employees/management/tests/check_package.py
+python -m compileall -q backend tests/backend
+git diff --check
 ```
 
-صرف وجود فایل آزمون، اجرای موفق را ثابت نمی‌کند. آزمون‌های HTTP، import، syntax و مسیرهای رابط نیز باید در محیط توسعه اجرا شوند.
+آزمون‌های `tests/backend/` با `unittest` و `unittest.mock` نوشته شده‌اند. آن‌ها HTTP server را فقط روی loopback اجرا می‌کنند و provider را mock می‌کنند؛ به API key واقعی نیاز ندارند و نباید تماس خارجی یا هزینهٔ AI ایجاد کنند. این مجموعه routeها، کنترل‌های درخواست، ساختار و ترتیب پیام‌ها، truncation تاریخچه، پاسخ‌های mock و خطاهای provider و تنظیمات پیکربندی را پوشش می‌دهد.
+
+وابستگی‌های runtime از `backend/requirements.txt` نصب می‌شوند؛ به‌ویژه `openai` و `python-dotenv`. تست‌های backend از کتابخانهٔ استاندارد Python استفاده می‌کنند و dependency تست جداگانه ندارند.
+
+وجود فایل آزمون یا ثبت فرمان در مستندات، اجرای موفق را ثابت نمی‌کند. اجرای واقعی startup با `python -m backend.web` و `python -m backend.main`، تست end-to-end با provider و رفتار عملیاتی همچنان باید در محیط محلی مناسب تأیید شوند.
 
 ## امنیت و داده
 
