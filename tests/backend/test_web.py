@@ -79,6 +79,12 @@ class BackendHTTPTests(unittest.TestCase):
         self.assertIn(b"Dayroom", body)
         self.assertTrue(mime.startswith("text/html"))
 
+    def test_maryam_page_served(self):
+        status, body, mime = self.request("GET", "/maryam")
+        self.assertEqual(status, 200)
+        self.assertIn(b"/maryam/chat", body)
+        self.assertTrue(mime.startswith("text/html"))
+
     def test_office_page_served(self):
         status, body, mime = self.request("GET", "/office")
         self.assertEqual(status, 200)
