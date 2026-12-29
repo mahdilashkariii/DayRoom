@@ -76,7 +76,7 @@ class Page(BaseHTTPRequestHandler):
             return self.send_error_message("درخواست از میزبان مجاز ارسال نشده است.", 403)
         if self.path == "/hello":
             return self.send(opening_message())
-        file_name = {"/": "home.html", "/office": "Dayroom.html"}.get(self.path)
+        file_name = {"/": "home.html", "/office": "Dayroom.html", "/maryam": "maryam.html"}.get(self.path)
         if file_name is None:
             return self.send_error_message("صفحهٔ موردنظر پیدا نشد.", 404)
         page = FRONTEND_DIR / file_name
