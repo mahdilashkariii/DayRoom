@@ -4,7 +4,6 @@ Run from the IranTaxScraper environment where pyarrow is installed:
 python ../scripts/import_iran_tax_parquet.py --source data/dotic
 """
 import argparse
-import json
 import sqlite3
 from pathlib import Path
 
@@ -24,7 +23,6 @@ def import_dataset(source_dir: Path, output_path: Path) -> tuple[int, int]:
 
     laws = pq.read_table(laws_path).to_pylist()
     articles = pq.read_table(articles_path).to_pylist()
-    law_map = {row["id"]: row for row in laws}
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     if output_path.exists():
