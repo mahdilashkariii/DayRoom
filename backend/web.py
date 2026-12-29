@@ -10,6 +10,7 @@ from dotenv import load_dotenv
 from openai import APIError, APITimeoutError, OpenAI
 
 from employees.management.personality import SYSTEM_PROMPT, opening_message
+from employees.accountant.knowledge.iran_tax.retrieval import retrieve_law_context
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
@@ -26,6 +27,10 @@ prompt += (
     "«دفتر تیم» و سپس کنار سارا روی «مقایسه دو ایده» بزنید. "
     "پیام‌ها و وظایف دفتر و چت همگام نیستند."
 )
+
+MARYAM_PROMPT_PATH = PROJECT_ROOT / "employees" / "accountant" / "identity" / "system_prompt.md"
+MARYAM_SYSTEM_PROMPT = MARYAM_PROMPT_PATH.read_text(encoding="utf-8")
+MARYAM_OPENING_MESSAGE = "سلام، من مریم هستم؛ حسابدار و متخصص مالی DayRoom. چه موضوع مالی یا مالیاتی را بررسی کنیم؟"
 
 host = None
 client = None
@@ -82,7 +87,7 @@ class Page(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.headers.get("Host") != host:
             return self.send_error_message("درخواست از میزبان مجاز ارسال نشده است.", 403)
-        if self.path != "/chat":
+        if self.path not in {"/chat", "/maryam/chat"}:
             return self.send_error_message("مسیر درخواست پیدا نشد.", 404)
         if self.headers.get("Origin") != "http://" + host:
             return self.send_error_message("مبدأ درخواست مجاز نیست.", 403)
@@ -116,10 +121,22 @@ class Page(BaseHTTPRequestHandler):
                 400,
             )
 
-        messages = [
-            {"role": "system", "content": prompt},
-            {"role": "assistant", "content": opening_message()},
-        ]
+        if self.path == "/maryam/chat":
+            tax_context = retrieve_law_context(texts[-1])
+            maryam_prompt = (
+                MARYAM_SYSTEM_PROMPT
+                + "\\n\\n## شواهد بازیابی‌شده از پایگاه قوانین ایران\\n"
+                + tax_context
+            )
+            messages = [
+                {"role": "system", "content": maryam_prompt},
+                {"role": "assistant", "content": MARYAM_OPENING_MESSAGE},
+            ]
+        else:
+            messages = [
+                {"role": "system", "content": prompt},
+                {"role": "assistant", "content": opening_message()},
+            ]
         messages.extend(
             {"role": "assistant" if index % 2 else "user", "content": item}
             for index, item in enumerate(texts[-MAX_HISTORY_MESSAGES:])
