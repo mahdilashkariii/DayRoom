@@ -107,6 +107,21 @@ class BackendHTTPTests(unittest.TestCase):
         messages = self.provider.chat.completions.create.call_args.kwargs["messages"]
         self.assertEqual(messages[-1], {"role": "user", "content": "سلام"})
 
+    def test_maryam_chat_uses_accountant_prompt_and_retrieved_law_context(self):
+        with patch.object(
+            web, "retrieve_law_context", return_value="ماده ۱۰ قانون آزمایشی — منبع: https://example.test"
+        ) as retrieval:
+            status, body, _ = self.request(
+                path="/maryam/chat", payload=["تکلیف مالیاتی چیست؟"]
+            )
+        self.assertEqual(status, 200)
+        retrieval.assert_called_once_with("تکلیف مالیاتی چیست؟")
+        messages = self.provider.chat.completions.create.call_args.kwargs["messages"]
+        self.assertIn("Maryam", messages[0]["content"])
+        self.assertIn("ماده ۱۰ قانون آزمایشی", messages[0]["content"])
+        self.assertEqual(messages[1]["content"], web.MARYAM_OPENING_MESSAGE)
+        self.assertEqual(self.decoded((status, body, None)), "پاسخ آزمایشی")
+
     def test_three_message_conversation_roles_alternate(self):
         status, _, _ = self.request(payload=["u1", "a1", "u2"])
         self.assertEqual(status, 200)
