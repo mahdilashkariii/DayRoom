@@ -46,6 +46,16 @@ python -m backend.web
 - `/`: رابط گفتگو از `frontend/home.html`
 - `/office`: دفتر مجازی از `frontend/Dayroom.html`
 - `/hello`: پیام خوشامدگویی
+- `/maryam`: گفت‌وگوی اختصاصی مریم با بازیابی آزمایشی قوانین مالیاتی ایران از پایگاه SQLite محلی.
+- `POST /maryam/chat`: API گفت‌وگوی مریم؛ شواهد بازیابی‌شده به پیام سیستمی او افزوده می‌شوند.
+
+برای فعال‌کردن پایگاه محلی قوانین، از پوشه `IranTaxScraper` و محیط مجازی دارای `pyarrow` اجرا کنید:
+
+```bash
+python ../scripts/import_iran_tax_parquet.py --source data/dotic
+```
+
+این فرمان `data/iran_tax.sqlite3` را در ریشه DayRoom می‌سازد. پایگاه محلی در Git نادیده گرفته می‌شود و باید برای هر محیط توسعه از فایل‌های Parquet منبع ساخته شود.
 
 ### اجرای نسخهٔ ترمینال
 

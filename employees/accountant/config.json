@@ -15,7 +15,13 @@
   "permissions": "permissions.json",
   "core_files": ["instructions.md", "behavior.md", "expertise.md"],
   "knowledge": {
-    "index": "knowledge/README.md"
+    "index": "knowledge/README.md",
+    "retrieval": {
+      "adapter": "knowledge/iran_tax/retrieval.py",
+      "database": "data/iran_tax.sqlite3",
+      "endpoint": "/maryam/chat",
+      "mode": "local_sqlite"
+    }
   },
   "skills": {
     "contract": "skills/skill_contract.schema.json",

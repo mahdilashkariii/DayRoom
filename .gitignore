@@ -18,3 +18,6 @@ __pycache__/
 # Customer private data
 customers/*
 !customers/README.md
+
+# Local imported legal knowledge database (rebuild from source Parquet files)
+/data/iran_tax.sqlite3
