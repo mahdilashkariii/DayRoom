@@ -125,7 +125,7 @@ class Page(BaseHTTPRequestHandler):
             tax_context = retrieve_law_context(texts[-1])
             maryam_prompt = (
                 MARYAM_SYSTEM_PROMPT
-                + "\\n\\n## شواهد بازیابی‌شده از پایگاه قوانین ایران\\n"
+                + "\n\n## شواهد بازیابی‌شده از پایگاه قوانین ایران\n"
                 + tax_context
             )
             messages = [
